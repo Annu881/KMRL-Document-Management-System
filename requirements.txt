@@ -1,0 +1,13 @@
+python-docx
+openpyxl
+flask
+flask-cors
+flask_bcrypt
+sqlalchemy
+gunicorn
+PyPDF2
+groq
+pandas
+python-dotenv
+scikit-learn
+Pillow

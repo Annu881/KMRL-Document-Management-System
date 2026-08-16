@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/KMRL-logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <title>KMRL Dashboard</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="google_translate_element" style="display: none;"></div>
+    <script type="text/javascript">
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement({pageLanguage: 'en', includedLanguages: 'en,ml,hi', autoDisplay: false}, 'google_translate_element');
+      }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script type="module" src="/src/main.tsx"></script>
+    <style>
+      /* Hide Google Translate top bar */
+      .goog-te-banner-frame.skiptranslate, 
+      .goog-te-banner-frame, 
+      #goog-te-banner-frame,
+      .skiptranslate > iframe,
+      iframe.skiptranslate { 
+        display: none !important; 
+        visibility: hidden !important;
+      }
+      body { 
+        top: 0px !important; 
+        position: relative !important; 
+      }
+      html {
+        margin-top: 0px !important;
+      }
+      .VIpgJd-ZVi9od-ORHb-OEVmcd {
+        display: none !important;
+      }
+    </style>
+  </body>
+</html>

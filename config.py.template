@@ -1,0 +1,33 @@
+# Configuration Template for KMRL Document Management System
+# Copy this file to config.py and update the values with your actual configuration
+
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+class Config:
+    # Flask Configuration
+    SECRET_KEY = os.environ.get('FLASK_SECRET_KEY', 'your-secret-key-here')
+    DEBUG = os.environ.get('FLASK_DEBUG', 'True').lower() == 'true'
+    
+    # Database Configuration  
+    MONGODB_URI = os.environ.get('MONGODB_URI', 'mongodb://localhost:27017/')
+    DATABASE_NAME = os.environ.get('MONGODB_DB_NAME', 'kmrl_db')
+    
+    # API Keys (replace with your actual keys)
+    GROQ_API_KEY = os.environ.get('GROQ_API_KEY', 'your-groq-api-key-here')
+    OPENAI_API_KEY = os.environ.get('OPENAI_API_KEY', 'your-openai-api-key-here')
+    
+    # Vector Database
+    QDRANT_HOST = os.environ.get('QDRANT_HOST', 'http://localhost:6333')
+    QDRANT_PORT = int(os.environ.get('QDRANT_PORT', 6333))
+    COLLECTION_NAME = os.environ.get('QDRANT_COLLECTION_NAME', 'kmrl_documents')
+    
+    # File Upload
+    UPLOAD_FOLDER = os.environ.get('UPLOAD_FOLDER', 'uploads')
+    MAX_CONTENT_LENGTH = int(os.environ.get('MAX_CONTENT_LENGTH', 16777216))
+    
+    # Server Configuration
+    HOST = os.environ.get('HOST', '0.0.0.0')
+    PORT = int(os.environ.get('PORT', 5000))
