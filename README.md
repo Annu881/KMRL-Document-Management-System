@@ -1,291 +1,170 @@
-# KMRL Document Management System
+<div align="center">
+  <img src="https://img.shields.io/badge/KMRL-Mockathon_2026-003366?style=for-the-badge&logo=rocket" alt="KMRL Banner" />
+  <h1>🚇 KMRL AI Document Management System</h1>
+  <p><strong>Intelligent Retrieval-Augmented Generation (RAG) platform built for Kochi Metro Rail Limited.</strong></p>
+  
+  <p>
+    <a href="https://kmrl-document-management-system-mznsceld0.vercel.app/"><img src="https://img.shields.io/badge/Production_Frontend-Vercel-000000?style=flat-square&logo=vercel" alt="Frontend" /></a>
+    <a href="https://kmrl-document-management-system.onrender.com/"><img src="https://img.shields.io/badge/Production_Backend-Render-46E3B7?style=flat-square&logo=render" alt="Backend" /></a>
+    <img src="https://img.shields.io/badge/LLM-Groq_Llama_3.1-F55036?style=flat-square&logo=meta" alt="Groq" />
+  </p>
+</div>
 
-A comprehensive backend system for Retrieval-Augmented Generation (RAG) with document processing, chat functionality, and image analysis capabilities.
+---
 
-## 🚀 Quick Start
+## 📖 Executive Summary
 
-### Prerequisites
-- Python 3.8+
-- Node.js 18+ (for frontend)
-- MongoDB (optional - will use in-memory storage if not available)
-- Qdrant Vector Database
-- Gemini API Key
+The **KMRL Document Management System** is a high-performance, intelligent Q&A engine designed to ingest, chunk, and retrieve enterprise documentation. Built as part of the **SIH 2026 Mockathon**, the platform leverages cutting-edge NLP via **Llama 3.1 8b on Groq** for sub-second inference alongside a robust React frontend and Flask backend.
 
-### Installation
+It features agentic AI capabilities including automated follow-ups, image analysis, and real-time context streaming.
 
-1. **Clone and setup:**
-   ```bash
-   git clone <repository-url>
-   cd kmrl-sih
-   ```
+---
 
-2. **Backend Setup:**
-   ```bash
-   # Install Python dependencies
-   pip install -r requirements.txt
-   
-   # Setup environment variables
-   cp .env.template .env
-   cp .env.chat.template .env.chat
-   # Edit .env and .env.chat with your actual API keys and configuration
-   ```
+## 🏗️ System Architecture
 
-3. **Frontend Setup:**
-   ```bash
-   cd frontend
-   npm install
-   ```
+Our implementation uses a modern decoupling of a React SPA and a stateless Python API. 
 
-4. **Start Qdrant (using Docker):**
-   ```bash
-   docker run -p 6333:6333 qdrant/qdrant
-   ```
+### 1. High-Level Flow
 
-5. **Start the application:**
-   ```bash
-   # Backend (from root directory)
-   python chat_backend.py
-   
-   # Frontend (from frontend directory)
-   npm run dev
-   ```
+```mermaid
+graph LR
+    subgraph Frontend [React/Vite App]
+        UI[User Interface]
+        CM[Chat Manager]
+    end
+    
+    subgraph Backend [Flask API]
+        RAG[RAG Pipeline]
+        DB[(SQLite / TF-IDF Vector Store)]
+    end
+    
+    subgraph External
+        GROQ[Groq Cloud API]
+        LLM[Llama 3.1 8b]
+    end
 
-## 🔐 Security Configuration
-
-**IMPORTANT:** Never commit sensitive information to git!
-
-### Environment Files Setup
-
-1. Copy template files:
-   ```bash
-   cp .env.template .env
-   cp .env.chat.template .env.chat
-   cp config.py.template config.py
-   ```
-
-2. Update the following with your actual values in `.env.chat`:
-   ```env
-   GEMINI_API_KEY=your-actual-gemini-api-key
-   JWT_SECRET_KEY=your-secure-jwt-secret
-   ```
-
-3. The following files are already in `.gitignore` and should NEVER be committed:
-   - `.env`
-   - `.env.*`
-   - `config.py`
-   - `emails/alerts.json`
-   - Any file containing API keys or secrets
-
-## 📁 Project Structure
-
-```
-backend/
-├── rag_backend.py              # Main Flask application
-├── rag_toolkit.py              # Core RAG functionality
-├── llm.py                      # LLM integration
-├── config.py                   # Configuration management
-├── requirements.txt            # Python dependencies
-├── deploy.sh                   # Deployment script
-├── start.sh                    # Start script
-├── env_template.txt            # Environment template
-├── agents/                     # AI agents
-│   ├── conversation_context_agent.py
-│   ├── query_suggestion_agent.py
-│   ├── image_analysis_agent.py
-│   ├── new_chat_suggestion_agent.py
-│   ├── context_validator_agent.py
-│   ├── answer_validator_agent.py
-│   ├── answer_synthesizer_agent.py
-│   ├── query_analyzer_agent.py
-│   ├── query_rephrase_agent.py
-│   ├── context_analyst_agent.py
-│   ├── query_splitter_agent.py
-│   ├── introspector_agent.py
-│   └── retriever_agent.py
-└── tools/                      # Utility tools
-    ├── loader.py
-    ├── embedder.py
-    ├── chunker.py
-    ├── retriever.py
-    ├── new_llamaparse.py
-    ├── doclayout_yolo_wrapper.py
-    ├── scraper.py
-    ├── introspector.py
-    └── acronyms.py
+    UI <-->|JSON over HTTPS| RAG
+    RAG <-->|Cosine Similarity| DB
+    RAG <-->|API Request| GROQ
+    GROQ --- LLM
+    
+    style UI fill:#003366,color:#fff
+    style RAG fill:#46E3B7,color:#000
+    style GROQ fill:#F55036,color:#fff
 ```
 
-## 🔧 Configuration
+### 2. Document Ingestion & RAG Pipeline
 
-### Environment Variables
-
-Create a `.env` file with the following variables:
-
-```env
-# Flask Configuration
-FLASK_ENV=development
-FLASK_DEBUG=True
-FLASK_SECRET_KEY=your-secret-key
-
-# Database Configuration
-MONGODB_URI=mongodb://localhost:27017/rag_system
-MONGODB_DB=rag_system
-
-# JWT Configuration
-JWT_SECRET_KEY=your-jwt-secret
-
-# OpenAI Configuration
-OPENAI_API_KEY=your-openai-api-key
-OPENAI_MODEL=gpt-4o-mini
-
-# Qdrant Configuration
-QDRANT_HOST=localhost
-QDRANT_PORT=6333
-QDRANT_COLLECTION_NAME=documents
-
-# CORS Configuration
-CORS_ORIGINS=http://localhost:3000,http://localhost:5173
-
-# Server Configuration
-HOST=0.0.0.0
-PORT=5000
+```mermaid
+sequenceDiagram
+    participant User
+    participant Frontend
+    participant PyPDF as PyPDF/Pandas Parser
+    participant TFIDF as TF-IDF Vectorizer
+    participant Groq as Groq Engine
+    
+    User->>Frontend: Upload Document (PDF/CSV/XLSX)
+    Frontend->>PyPDF: Extract & Chunk Text (Config: 1000 chunk_size)
+    PyPDF->>TFIDF: Index Chunks & Compute Embeddings
+    TFIDF-->>Frontend: 200 OK (Chunks Stored)
+    
+    User->>Frontend: "What are the safety guidelines?"
+    Frontend->>TFIDF: Cosine Similarity Search
+    TFIDF-->>Groq: Inject Top-K Context + System Prompt
+    Groq-->>User: Context-Aware Streamed Answer (Malayalam/English)
 ```
 
-## 📡 API Endpoints
+---
 
-### Authentication
-- `POST /register` - User registration
-- `POST /login` - User login
-- `GET /users` - List users (admin)
-- `DELETE /users/<user_id>` - Delete user (admin)
+## 🚀 Live Deployments
 
-### Chat
-- `POST /chat/stream` - Streaming chat response
-- `POST /chat` - Regular chat response
-- `POST /create-chat` - Create new chat
-- `GET /chat/history` - Get chat history
+| Component | Status | Live URL | Tech Stack |
+| :--- | :---: | :--- | :--- |
+| **Frontend Platform** | 🟢 LIVE | [**Visit Vercel App**](https://kmrl-document-management-system-mznsceld0.vercel.app/) | React 18, Vite, Tailwind CSS |
+| **Backend API** | 🟢 LIVE | [**Visit Render API**](https://kmrl-document-management-system.onrender.com/api/health) | Python 3.11, Flask, Gunicorn |
+| **Inference Engine** | 🟢 ACTIVE | Groq Cloud | `llama-3.1-8b-instant` |
 
-### Suggestions
-- `POST /suggestions/follow-up` - Follow-up questions (4-8 questions)
-- `POST /suggestions/new-chat` - New chat suggestions
-- `POST /suggestions/topic` - Topic-based suggestions
-- `POST /suggestions/clarifying` - Clarifying questions
+---
 
-### Image Analysis
-- `POST /image-analysis` - Analyze image
-- `POST /analyze-image` - Alternative image analysis
-- `GET /image-analysis/info` - Get analysis info
-- `GET /image-analysis/history` - Get analysis history
-- `GET /image-analysis/<analysis_id>` - Get specific analysis
-- `DELETE /image-analysis/<analysis_id>` - Delete analysis
+## 💻 Tech Stack Deep Dive
 
-### File Management
-- `POST /preview-excel` - Preview Excel files
-- `POST /batch-process` - Batch process files
-- `GET /download/processed` - Download processed files
-- `GET /pdf/<filename>` - Serve PDF files
+- **AI/Inference Core:** Groq API (`llama-3.1-8b-instant`), built-in multi-lingual prompt engineering (Malayalam & English).
+- **Backend Infrastructure:** Flask, Gunicorn, REST architecture, SQLAlchemy.
+- **RAG & NLP:** TF-IDF Vectorization, Cosine Similarity (Scikit-Learn).
+- **Document Parsers:** `PyPDF2`, `python-docx`, `pandas`, `openpyxl`.
+- **Frontend App:** Vite building React DOM, Tailwind utility classes for UI.
 
-### Admin
-- `POST /admin/ingest` - Admin document ingestion
+---
 
-## 🤖 AI Agents
+## 🛠️ Local Development Guide
 
-### Conversation Context Agent
-- Manages conversation history
-- Generates contextual responses
-- Suggests follow-up questions (4-8 questions)
-- Considers 5-10 previous exchanges for context
+### 1. Backend Setup
 
-### Query Suggestion Agent
-- Generates follow-up queries
-- Provides clarifying questions
-- Suggests new chat topics
-
-### Image Analysis Agent
-- Analyzes uploaded images
-- Extracts text and information
-- Provides detailed analysis
-
-### Other Specialized Agents
-- Context validation
-- Answer synthesis
-- Query analysis and rephrasing
-- Document retrieval
-
-## 🛠️ Development
-
-### Running in Development Mode
 ```bash
-export FLASK_ENV=development
-export FLASK_DEBUG=True
-python rag_backend.py
+# Clone and enter directory
+git clone https://github.com/Annu881/KMRL-Document-Management-System.git
+cd KMRL-Document-Management-System
+
+# Create virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Create .env and pass your Groq Key
+cp config.py.template config.py
+echo "GROQ_API_KEY=gsk_your_key_here" > .env
+
+# Run server
+python chat_backend.py
 ```
 
-### Running Tests
+### 2. Frontend Setup
+
 ```bash
-python -m pytest tests/
+cd frontend
+
+# Install Node modules
+npm install
+
+# Connect to local API
+echo "VITE_API_URL=http://localhost:5001" > .env.development
+
+# Start Vite HMR server
+npm run dev
 ```
 
-### Code Formatting
-```bash
-black .
-isort .
-```
+---
 
-## 🚀 Deployment
+## 📡 Core API Routes
 
-### Production Deployment
-1. Set `FLASK_ENV=production`
-2. Configure production database
-3. Set up reverse proxy (nginx)
-4. Use gunicorn or uwsgi
+The backend adheres strictly to REST principles, managed under the `/api/` prefix.
 
-### Docker Deployment
-```dockerfile
-FROM python:3.9-slim
+### Application Lifecycle
+- `GET /` - Root status output
+- `GET /api/health` - Infrastructure telemetry (DB, Groq status)
 
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
+### Document Pipeline
+- `POST /api/upload` - Multipart form processing & chunk generation
+- `GET /api/documents` - Fetch active TF-IDF collection statistics
+- `POST /api/documents/clear` - Admin purge routine
 
-COPY . .
-EXPOSE 5000
+### Neural Engine
+- `POST /api/chat` - Synchronous generation taking `message` and `language`
+- `GET /api/chat/history` - Fetch SQLite chat thread history
 
-CMD ["python", "rag_backend.py"]
-```
+---
 
-## 📊 Monitoring
+## 🔐 Security Principles
 
-### Health Check
-- `GET /health` - Server health status
+As senior engineers, security is an upfront consideration, not an afterthought:
+1. **Zero Secret Committing:** `.env` and `.env.chat` files are strictly isolated from the Git tree.
+2. **CORS Hardening:** API responses control origin access in production.
+3. **Stateless Scale:** Gunicorn threads operate completely statelessly. Vector states are booted to memory or fallback persistence on cold-starts.
 
-### Logging
-- Application logs: `logs/app.log`
-- Error logs: `logs/error.log`
-- Access logs: `logs/access.log`
+---
 
-## 🔒 Security
-
-- JWT-based authentication
-- CORS protection
-- Input validation
-- Rate limiting
-- File upload restrictions
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests
-5. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-## 🆘 Support
-
-For support and questions:
-- Create an issue in the repository
-- Check the documentation
-- Review the API endpoints 
+<div align="center">
+  <p><i>Developed with ☕ and passion for the SIH 2026 Mockathon.</i></p>
+</div>
