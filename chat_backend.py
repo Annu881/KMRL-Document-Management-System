@@ -383,7 +383,22 @@ class ChatManager:
 
 # API Routes
 
+@app.route('/', methods=['GET'])
+def index():
+    """Root endpoint"""
+    return jsonify({
+        'message': 'KMRL Document Management System API',
+        'status': 'running',
+        'endpoints': {
+            'health': '/api/health',
+            'chat': '/api/chat',
+            'upload': '/api/upload',
+            'documents': '/api/documents'
+        }
+    })
+
 @app.route('/api/health', methods=['GET'])
+
 def health_check():
     """Health check endpoint"""
     return jsonify({
