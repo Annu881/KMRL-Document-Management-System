@@ -20,6 +20,50 @@ It features agentic AI capabilities including automated follow-ups, image analys
 
 ---
 
+## ✨ Core Features
+
+<details open>
+<summary><b>🌍 Multilingual RAG Chat</b></summary>
+<br>
+Context-aware Q&A with native <b>Malayalam</b> support for accurate document-based responses. The Llama 3.1 engine understands regional nuances and complex technical manuals simultaneously.
+<br><br>
+<img src="https://placehold.co/800x400/003366/ffffff?text=Multilingual+RAG+Chat+Demo" alt="Multilingual Chat" width="100%"/>
+</details>
+
+<details open>
+<summary><b>📊 Department-Specific Dashboards</b></summary>
+<br>
+Role-based dashboards purpose-built for different facets of KMRL operations: <b>Engineering, Maintenance, Finance, HR, and Procurement teams.</b>
+<br><br>
+<img src="https://placehold.co/800x400/46E3B7/000000?text=Department+Dashboards" alt="Dashboards" width="100%"/>
+</details>
+
+<details>
+<summary><b>📄 Intelligent Document & File Processing</b></summary>
+<br>
+Effortlessly upload and chunk complex data formats. Deep support for <b>PDF, DOCX, Excel/CSV, and text files</b> with smart tabular data extraction capabilities.
+<br><br>
+<img src="https://placehold.co/800x400/F55036/ffffff?text=Document+Processing" alt="Document Processing" width="100%"/>
+</details>
+
+<details>
+<summary><b>🗄️ Persistent Chat History</b></summary>
+<br>
+Robust <b>SQLite-backed</b> conversation storage ensures your previous sessions, context history, and sources are always available upon reload for seamless session continuity.
+<br><br>
+<img src="https://placehold.co/800x400/333333/ffffff?text=Chat+History+UI" alt="Chat History" width="100%"/>
+</details>
+
+<details>
+<summary><b>🤖 Smart AI Agents & Suggestions</b></summary>
+<br>
+The interface works with you via <b>automated follow-up question suggestions</b> and clarifying prompts if your queries are too vague, drastically reducing time-to-insight.
+<br><br>
+<img src="https://placehold.co/800x400/7C3AED/ffffff?text=Smart+AI+Agents" alt="AI Agents" width="100%"/>
+</details>
+
+---
+
 ## 🏗️ System Architecture
 
 Our implementation uses a modern decoupling of a React SPA and a stateless Python API. 
