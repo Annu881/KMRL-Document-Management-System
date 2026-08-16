@@ -20,13 +20,11 @@ It features agentic AI capabilities including automated follow-ups, image analys
 
 ---
 
-## ✨ Core Features
+## ✨ Core Features & Capabilities
 
-<details open>
-<summary><b>🌍 Proposed Solution: Multilingual RAG</b></summary>
-<br>
-Context-aware Q&A with native <b>Malayalam</b> support for accurate document-based responses. The Llama 3.1 engine understands regional nuances and complex technical manuals simultaneously.
-<br><br>
+### 🌍 Proposed Solution: Multilingual RAG
+Context-aware Q&A with native **Malayalam** support for accurate document-based responses. The Llama 3.1 engine understands regional nuances and complex technical manuals simultaneously.
+
 ```mermaid
 graph LR
     A([KMRL Documents]) --> B([Intelligent Processing])
@@ -38,13 +36,10 @@ graph LR
     style C fill:#0066cc,color:#fff
     style D fill:#3385ff,color:#fff
 ```
-</details>
 
-<details open>
-<summary><b>📊 System Architecture & Dashboards</b></summary>
-<br>
-Role-based dashboards purpose-built for different facets of KMRL operations: <b>Engineering, Maintenance, Finance, HR, and Procurement teams.</b>
-<br><br>
+### 📊 System Architecture & Dashboards
+Role-based dashboards purpose-built for different facets of KMRL operations: **Engineering, Maintenance, Finance, HR, and Procurement teams.**
+
 ```mermaid
 graph TD
     subgraph Users
@@ -67,19 +62,16 @@ graph TD
     Application --> Intelligent Processing
     Intelligent Processing --> Knowledge and Retrieval
 ```
-</details>
 
-<details>
-<summary><b>📄 From Document Upload to AI Answer</b></summary>
-<br>
-Effortlessly upload and chunk complex data formats. Deep support for <b>PDF, DOCX, Excel/CSV, and text files</b> with smart tabular data extraction capabilities.
-<br><br>
+### 📄 From Document Upload to AI Answer
+Effortlessly upload and chunk complex data formats. Deep support for **PDF, DOCX, Excel/CSV, and text files** with smart tabular data extraction capabilities.
+
 ```mermaid
 graph LR
-    1((User & Dept)) --> 2((Upload Docs))
-    2 --> 3((Process Docs))
-    3 --> 4((Prepare<br>Knowledge))
-    4 --> 5((User Query))
+    1((User & Dept)) -->|Upload Documents| 2((Process Docs))
+    2 -->|Extract & Chunk| 3((Prepare Knowledge))
+    3 -->|Index| 4((Semantic Store))
+    4 -->|User Query Context| 5((AI Answer))
     
     style 1 fill:#f0f8ff,stroke:#a6c8ff,stroke-width:4px
     style 2 fill:#f0f8ff,stroke:#a6c8ff,stroke-width:4px
@@ -87,23 +79,12 @@ graph LR
     style 4 fill:#f0f8ff,stroke:#a6c8ff,stroke-width:4px
     style 5 fill:#f0f8ff,stroke:#a6c8ff,stroke-width:4px
 ```
-</details>
 
-<details>
-<summary><b>🗄️ Persistent Chat History</b></summary>
-<br>
-Robust <b>SQLite-backed</b> conversation storage ensures your previous sessions, context history, and sources are always available upon reload for seamless session continuity.
-<br><br>
-<img src="https://placehold.co/800x400/333333/ffffff?text=Chat+History+UI" alt="Chat History" width="100%"/>
-</details>
+### 🗄️ Persistent Chat History
+Robust **SQLite-backed** conversation storage ensures your previous sessions, context history, and sources are always available upon reload for seamless session continuity.
 
-<details>
-<summary><b>🤖 Smart AI Agents & Suggestions</b></summary>
-<br>
-The interface works with you via <b>automated follow-up question suggestions</b> and clarifying prompts if your queries are too vague, drastically reducing time-to-insight.
-<br><br>
-<img src="https://placehold.co/800x400/7C3AED/ffffff?text=Smart+AI+Agents" alt="AI Agents" width="100%"/>
-</details>
+### 🤖 Smart AI Agents & Suggestions
+The interface works with you via **automated follow-up question suggestions** and clarifying prompts if your queries are too vague, drastically reducing time-to-insight.
 
 ---
 
