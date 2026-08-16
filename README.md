@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://img.shields.io/badge/KMRL-Mockathon_2026-003366?style=for-the-badge&logo=rocket" alt="KMRL Banner" />
+  <img src="https://img.shields.io/badge/KMRL-Project-003366?style=for-the-badge&logo=rocket" alt="KMRL Banner" />
   <h1>🚇 KMRL AI Document Management System</h1>
   <p><strong>Intelligent Retrieval-Augmented Generation (RAG) platform built for Kochi Metro Rail Limited.</strong></p>
   
@@ -14,7 +14,7 @@
 
 ## 📖 Executive Summary
 
-The **KMRL Document Management System** is a high-performance, intelligent Q&A engine designed to ingest, chunk, and retrieve enterprise documentation. Built as part of the **SIH 2026 Mockathon**, the platform leverages cutting-edge NLP via **Llama 3.1 8b on Groq** for sub-second inference alongside a robust React frontend and Flask backend.
+The **KMRL Document Management System** is a high-performance, intelligent Q&A engine designed to ingest, chunk, and retrieve enterprise documentation. Built as a comprehensive AI solution, the platform leverages cutting-edge NLP via **Llama 3.1 8b on Groq** for sub-second inference alongside a robust React frontend and Flask backend.
 
 It features agentic AI capabilities including automated follow-ups, image analysis, and real-time context streaming.
 
@@ -27,7 +27,8 @@ It features agentic AI capabilities including automated follow-ups, image analys
 <br>
 Context-aware Q&A with native <b>Malayalam</b> support for accurate document-based responses. The Llama 3.1 engine understands regional nuances and complex technical manuals simultaneously.
 <br><br>
-<img src="https://placehold.co/800x400/003366/ffffff?text=Multilingual+RAG+Chat+Demo" alt="Multilingual Chat" width="100%"/>
+<!-- User provided image 3 (Proposed Solution) -->
+<img src="./frontend/public/solution-flow.png" alt="Proposed Solution Flow" width="100%"/>
 </details>
 
 <details open>
@@ -35,7 +36,8 @@ Context-aware Q&A with native <b>Malayalam</b> support for accurate document-bas
 <br>
 Role-based dashboards purpose-built for different facets of KMRL operations: <b>Engineering, Maintenance, Finance, HR, and Procurement teams.</b>
 <br><br>
-<img src="https://placehold.co/800x400/46E3B7/000000?text=Department+Dashboards" alt="Dashboards" width="100%"/>
+<!-- User provided image 2 (System Architecture & Tech Stack) -->
+<img src="./frontend/public/system-architecture.png" alt="System Architecture" width="100%"/>
 </details>
 
 <details>
@@ -43,7 +45,8 @@ Role-based dashboards purpose-built for different facets of KMRL operations: <b>
 <br>
 Effortlessly upload and chunk complex data formats. Deep support for <b>PDF, DOCX, Excel/CSV, and text files</b> with smart tabular data extraction capabilities.
 <br><br>
-<img src="https://placehold.co/800x400/F55036/ffffff?text=Document+Processing" alt="Document Processing" width="100%"/>
+<!-- User provided image 1 (Upload to AI Answer flow) -->
+<img src="./frontend/public/upload-flow.png" alt="Upload Flow" width="100%"/>
 </details>
 
 <details>
@@ -210,5 +213,5 @@ As senior engineers, security is an upfront consideration, not an afterthought:
 ---
 
 <div align="center">
-  <p><i>Developed with ☕ and passion for the SIH 2026 Mockathon.</i></p>
+  <p><i>Developed with ☕ and passion.</i></p>
 </div>
