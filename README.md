@@ -42,25 +42,25 @@ Role-based dashboards purpose-built for different facets of KMRL operations: **E
 
 ```mermaid
 graph TD
-    subgraph Users
+    subgraph Users [1. Users]
         U1[Engineering] --- U2[Maintenance] --- U3[Finance] --- U4[HR] --- U5[Procurement]
     end
     
-    subgraph Application
+    subgraph Application [2. Application Layer]
         App1[Department Dashboards] --- App2[Document Upload] --- App3[AI Chat Interface] --- App4[Chat History]
     end
     
-    subgraph Intelligent Processing
+    subgraph IP [3. Intelligent Processing]
         IP1[PDF Parser] --- IP2[DOCX Parser] --- IP3[Excel/CSV] --- IP4[Table Extraction] --- IP5[Chunking]
     end
     
-    subgraph Knowledge and Retrieval
-        K1[(Document Knowledge Base)] --- K2[Semantic Retrieval] --- K3[Context Retrieval]
+    subgraph KR [4. Knowledge and Retrieval]
+        K1[(Knowledge Base)] --- K2[Semantic Retrieval] --- K3[Context Retrieval]
     end
     
-    Users --> Application
-    Application --> Intelligent Processing
-    Intelligent Processing --> Knowledge and Retrieval
+    U3 --> App2
+    App2 --> IP1
+    IP5 --> K1
 ```
 
 ### 📄 From Document Upload to AI Answer
@@ -73,11 +73,11 @@ graph LR
     3 -->|Index| 4((Semantic Store))
     4 -->|User Query Context| 5((AI Answer))
     
-    style 1 fill:#f0f8ff,stroke:#a6c8ff,stroke-width:4px
-    style 2 fill:#f0f8ff,stroke:#a6c8ff,stroke-width:4px
-    style 3 fill:#f0f8ff,stroke:#a6c8ff,stroke-width:4px
-    style 4 fill:#f0f8ff,stroke:#a6c8ff,stroke-width:4px
-    style 5 fill:#f0f8ff,stroke:#a6c8ff,stroke-width:4px
+    style 1 fill:#003c71,stroke:#000,stroke-width:2px,color:#fff
+    style 2 fill:#005096,stroke:#000,stroke-width:2px,color:#fff
+    style 3 fill:#0066cc,stroke:#000,stroke-width:2px,color:#fff
+    style 4 fill:#3385ff,stroke:#000,stroke-width:2px,color:#fff
+    style 5 fill:#003c71,stroke:#002244,stroke-width:4px,color:#fff
 ```
 
 ### 🗄️ Persistent Chat History
