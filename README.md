@@ -23,30 +23,70 @@ It features agentic AI capabilities including automated follow-ups, image analys
 ## ✨ Core Features
 
 <details open>
-<summary><b>🌍 Multilingual RAG Chat</b></summary>
+<summary><b>🌍 Proposed Solution: Multilingual RAG</b></summary>
 <br>
 Context-aware Q&A with native <b>Malayalam</b> support for accurate document-based responses. The Llama 3.1 engine understands regional nuances and complex technical manuals simultaneously.
 <br><br>
-<!-- User provided image 3 (Proposed Solution) -->
-<img src="./frontend/public/solution-flow.png" alt="Proposed Solution Flow" width="100%"/>
+```mermaid
+graph LR
+    A([KMRL Documents]) --> B([Intelligent Processing])
+    B --> C([Knowledge Layer])
+    C --> D([Multilingual RAG])
+    
+    style A fill:#003c71,color:#fff
+    style B fill:#005096,color:#fff
+    style C fill:#0066cc,color:#fff
+    style D fill:#3385ff,color:#fff
+```
 </details>
 
 <details open>
-<summary><b>📊 Department-Specific Dashboards</b></summary>
+<summary><b>📊 System Architecture & Dashboards</b></summary>
 <br>
 Role-based dashboards purpose-built for different facets of KMRL operations: <b>Engineering, Maintenance, Finance, HR, and Procurement teams.</b>
 <br><br>
-<!-- User provided image 2 (System Architecture & Tech Stack) -->
-<img src="./frontend/public/system-architecture.png" alt="System Architecture" width="100%"/>
+```mermaid
+graph TD
+    subgraph Users
+        U1[Engineering] --- U2[Maintenance] --- U3[Finance] --- U4[HR] --- U5[Procurement]
+    end
+    
+    subgraph Application
+        App1[Department Dashboards] --- App2[Document Upload] --- App3[AI Chat Interface] --- App4[Chat History]
+    end
+    
+    subgraph Intelligent Processing
+        IP1[PDF Parser] --- IP2[DOCX Parser] --- IP3[Excel/CSV] --- IP4[Table Extraction] --- IP5[Chunking]
+    end
+    
+    subgraph Knowledge and Retrieval
+        K1[(Document Knowledge Base)] --- K2[Semantic Retrieval] --- K3[Context Retrieval]
+    end
+    
+    Users --> Application
+    Application --> Intelligent Processing
+    Intelligent Processing --> Knowledge and Retrieval
+```
 </details>
 
 <details>
-<summary><b>📄 Intelligent Document & File Processing</b></summary>
+<summary><b>📄 From Document Upload to AI Answer</b></summary>
 <br>
 Effortlessly upload and chunk complex data formats. Deep support for <b>PDF, DOCX, Excel/CSV, and text files</b> with smart tabular data extraction capabilities.
 <br><br>
-<!-- User provided image 1 (Upload to AI Answer flow) -->
-<img src="./frontend/public/upload-flow.png" alt="Upload Flow" width="100%"/>
+```mermaid
+graph LR
+    1((User & Dept)) --> 2((Upload Docs))
+    2 --> 3((Process Docs))
+    3 --> 4((Prepare<br>Knowledge))
+    4 --> 5((User Query))
+    
+    style 1 fill:#f0f8ff,stroke:#a6c8ff,stroke-width:4px
+    style 2 fill:#f0f8ff,stroke:#a6c8ff,stroke-width:4px
+    style 3 fill:#f0f8ff,stroke:#a6c8ff,stroke-width:4px
+    style 4 fill:#f0f8ff,stroke:#a6c8ff,stroke-width:4px
+    style 5 fill:#f0f8ff,stroke:#a6c8ff,stroke-width:4px
+```
 </details>
 
 <details>
